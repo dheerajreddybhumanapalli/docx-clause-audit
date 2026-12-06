@@ -11,13 +11,15 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 import yaml
 from docx import Document
 
+from .extract import extract_checksheet
 from .inject import VERDICT_LABEL
 from .review import ALTERED, COMPLIANT, CONTRADICTORY, MISSING
 
@@ -59,9 +61,7 @@ class ScoreReport:
         flagged = sum(n for (truth, actual), n in self.confusion.items() if actual != COMPLIANT)
         real = sum(n for (truth, _), n in self.confusion.items() if truth != COMPLIANT)
         hit = sum(
-            n
-            for (truth, actual), n in self.confusion.items()
-            if truth != COMPLIANT and actual != COMPLIANT
+            n for (truth, actual), n in self.confusion.items() if COMPLIANT not in (truth, actual)
         )
         return {"flagged": flagged, "real": real, "hit": hit}
 
@@ -192,14 +192,10 @@ def score_document(
 
 def load_expected(path: str | Path) -> dict[str, dict[str, str]]:
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    return {
-        name: body.get("verdicts", {}) for name, body in (data.get("documents") or {}).items()
-    }
+    return {name: body.get("verdicts", {}) for name, body in (data.get("documents") or {}).items()}
 
 
 def load_headings(checksheet_path: str | Path) -> dict[str, str]:
-    from .extract import extract_checksheet
-
     return {item.id: item.article for item in extract_checksheet(checksheet_path).items}
 
 
@@ -239,7 +235,8 @@ def render(report: ScoreReport) -> str:
     ]
     if report.anchor_accuracy is not None:
         lines.append(
-            f"anchor accuracy {report.anchored}/{report.anchor_total} = {report.anchor_accuracy:.1%}"
+            f"anchor accuracy {report.anchored}/{report.anchor_total} = "
+            f"{report.anchor_accuracy:.1%}"
         )
     lines.append(
         f"defect precision {report.defect_precision:.1%} "
@@ -250,7 +247,8 @@ def render(report: ScoreReport) -> str:
     lines.append("confusion (truth -> actual):")
     order = {v: i for i, v in enumerate((COMPLIANT, ALTERED, CONTRADICTORY, MISSING))}
     for (truth, actual), count in sorted(
-        report.confusion.items(), key=lambda kv: (order.get(kv[0][0], 9), order.get(kv[0][1], 9))
+        report.confusion.items(),
+        key=lambda kv: (order.get(kv[0][0], 9), order.get(kv[0][1], 9)),
     ):
         mark = "" if truth == actual else "   <-- miss"
         lines.append(f"  {truth:14s} -> {actual:14s} {count:3d}{mark}")
@@ -271,9 +269,7 @@ def to_json(reports: list[ScoreReport]) -> str:
                 "correct": report.correct,
                 "accuracy": round(report.accuracy, 4),
                 "anchor_accuracy": (
-                    round(report.anchor_accuracy, 4)
-                    if report.anchor_accuracy is not None
-                    else None
+                    round(report.anchor_accuracy, 4) if report.anchor_accuracy is not None else None
                 ),
                 "defect_precision": round(report.defect_precision, 4),
                 "defect_recall": round(report.defect_recall, 4),

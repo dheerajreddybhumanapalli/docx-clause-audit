@@ -7,7 +7,12 @@ from docx import Document
 
 from clause_audit.docmodel import parse_document
 from clause_audit.extract import ChecksheetItem, extract_checksheet
-from clause_audit.inject import DEFAULT_AUTHOR, DEFAULT_INITIALS, comment_text, inject_comments
+from clause_audit.inject import (
+    DEFAULT_AUTHOR,
+    DEFAULT_INITIALS,
+    comment_text,
+    inject_comments,
+)
 from clause_audit.review import ALTERED, COMPLIANT, review_document
 
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures"

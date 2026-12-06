@@ -42,13 +42,17 @@ import os
 import sys
 from pathlib import Path
 
-NOTEBOOK = Path(__file__).resolve() if "__file__" in globals() else Path.cwd() / "notebooks" / "databricks_job.py"
+NOTEBOOK = (
+    Path(__file__).resolve()
+    if "__file__" in globals()
+    else Path.cwd() / "notebooks" / "databricks_job.py"
+)
 ROOT = NOTEBOOK.parent.parent
 if (ROOT / "src").exists() and str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from clause_audit.pipeline import run_batch  # noqa: E402
-from clause_audit.score import (  # noqa: E402
+from clause_audit.pipeline import run_batch
+from clause_audit.score import (
     aggregate,
     load_expected,
     load_headings,
@@ -73,14 +77,16 @@ def widget(name: str, default: str) -> str:
     """
     try:
         return dbutils.widgets.get(name)  # type: ignore[name-defined]  # noqa: F821
-    except Exception:
+    except Exception:  # noqa: BLE001 - dbutils raises a platform-specific error
         return os.environ.get(f"CLAUSE_AUDIT_{name.upper()}", default)
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Review TPA contracts against a checksheet.")
     parser.add_argument("--input-dir", default=widget("input_dir", DEFAULTS["input_dir"]))
-    parser.add_argument("--checksheet", default=widget("checksheet_path", DEFAULTS["checksheet_path"]))
+    parser.add_argument(
+        "--checksheet", default=widget("checksheet_path", DEFAULTS["checksheet_path"])
+    )
     parser.add_argument("--out", default=widget("output_dir", DEFAULTS["output_dir"]))
     parser.add_argument("--judge", default=widget("llm_backend", DEFAULTS["llm_backend"]))
     parser.add_argument("--expected", default=widget("expected_path", DEFAULTS["expected_path"]))

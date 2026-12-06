@@ -110,8 +110,13 @@ def test_coverage_ignores_boilerplate() -> None:
 
 
 def test_shared_kanji_term_rejects_temporal_phrases() -> None:
-    assert shared_kanji_term("帳簿及び記録を5年間保存すること", "帳簿及び記録を3年間保存する") == "帳簿記録"
-    assert shared_kanji_term("契約終了後90日以内に引き継ぐこと", "30日以内に委託者へ通知する") is None
+    assert (
+        shared_kanji_term("帳簿及び記録を5年間保存すること", "帳簿及び記録を3年間保存する")
+        == "帳簿記録"
+    )
+    assert (
+        shared_kanji_term("契約終了後90日以内に引き継ぐこと", "30日以内に委託者へ通知する") is None
+    )
 
 
 def test_time_units_are_comparable() -> None:
@@ -141,7 +146,12 @@ class FakeClient:
 
 def test_llm_judge_parses_a_strict_response(items, tpa01) -> None:
     client = FakeClient(
-        {"verdict": "compliant", "evidence": "第5条の本文", "reason": "満たしている", "confidence": 0.9}
+        {
+            "verdict": "compliant",
+            "evidence": "第5条の本文",
+            "reason": "満たしている",
+            "confidence": 0.9,
+        }
     )
     judge = LLMJudge(client)
     verdict, evidence, reason, confidence = judge.judge(items[14], tpa01.article(5))

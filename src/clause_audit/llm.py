@@ -45,11 +45,15 @@ class OpenAICompatibleClient:
         timeout: float = 60.0,
     ) -> None:
         self.model = model
-        self.base_url = (base_url or os.environ.get("LLM_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+        self.base_url = (
+            base_url or os.environ.get("LLM_BASE_URL") or "https://api.openai.com/v1"
+        ).rstrip("/")
         self.api_key = api_key or os.environ.get("LLM_API_KEY") or os.environ.get("OPENAI_API_KEY")
         self.timeout = timeout
         if not self.api_key:
-            raise LLMError("LLM_API_KEY / OPENAI_API_KEY が未設定。offline バックエンドを使うこと。")
+            raise LLMError(
+                "LLM_API_KEY / OPENAI_API_KEY が未設定。offline バックエンドを使うこと。"
+            )
 
     def complete_json(self, system: str, user: str, schema: dict[str, Any]) -> dict[str, Any]:
         payload = {
@@ -78,7 +82,10 @@ class OpenAICompatibleClient:
                 body = json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:  # pragma: no cover - network path
             raise LLMError(f"LLM HTTP {exc.code}: {exc.read()[:400]!r}") from exc
-        except (urllib.error.URLError, TimeoutError) as exc:  # pragma: no cover - network path
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+        ) as exc:  # pragma: no cover - network path
             raise LLMError(f"LLM に接続できない: {exc}") from exc
 
         try:
@@ -113,4 +120,6 @@ class CachedClient:
 
 def client_from_env(model: str | None = None) -> ChatClient:
     """Build the production client from environment configuration."""
-    return CachedClient(OpenAICompatibleClient(model=model or os.environ.get("LLM_MODEL", "gpt-4o-mini")))
+    return CachedClient(
+        OpenAICompatibleClient(model=model or os.environ.get("LLM_MODEL", "gpt-4o-mini"))
+    )

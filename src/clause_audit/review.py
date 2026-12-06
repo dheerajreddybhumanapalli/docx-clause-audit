@@ -118,9 +118,7 @@ def bigrams(text: str) -> set[str]:
     """
     folded = fold(text)
     return {
-        folded[i : i + 2]
-        for i in range(len(folded) - 1)
-        if CONTENT_CHAR.search(folded[i : i + 2])
+        folded[i : i + 2] for i in range(len(folded) - 1) if CONTENT_CHAR.search(folded[i : i + 2])
     }
 
 
@@ -191,7 +189,9 @@ def _sentence_for(article: Article, value: Value) -> str:
     return _best_sentence(article, value.raw)
 
 
-def _best_sentence(article: Article, requirement: str, boilerplate: frozenset[str] = frozenset()) -> str:
+def _best_sentence(
+    article: Article, requirement: str, boilerplate: frozenset[str] = frozenset()
+) -> str:
     best, best_cov = "", -1.0
     for sentence, _, _ in article.sentences():
         score = coverage(requirement, sentence, boilerplate)
@@ -239,8 +239,10 @@ class OfflineJudge:
             return (
                 ALTERED,
                 _sentence_for(article, actual),
-                f"要求は「{values[0].raw}」だが、{article.label}は「{actual.raw}」としている"
-                f"（{FAMILY_LABEL[family]}）。",
+                (
+                    f"要求は「{values[0].raw}」だが、{article.label}は「{actual.raw}」としている"
+                    f"（{FAMILY_LABEL[family]}）。"
+                ),
                 0.9,
             )
 
@@ -310,7 +312,9 @@ class LLMJudge:
             "contract_article": {"label": article.label, "text": article.text},
         }
         result = self.client.complete_json(
-            SYSTEM_PROMPT, json.dumps(payload, ensure_ascii=False, indent=2), VERDICT_SCHEMA
+            SYSTEM_PROMPT,
+            json.dumps(payload, ensure_ascii=False, indent=2),
+            VERDICT_SCHEMA,
         )
         verdict = result.get("verdict", ALTERED)
         if verdict not in (COMPLIANT, ALTERED):
@@ -326,7 +330,9 @@ class LLMJudge:
 KANJI_RUN = re.compile(r"[\u4e00-\u9fff]{2,}")
 # Temporal and structural phrases are not the subject of a requirement; they
 # would otherwise make every deadline look like it contradicts every other one.
-NON_TERMS = frozenset({"日以内", "以内", "期間", "場合", "前項", "本条", "同項", "以上", "以下", "末日"})
+NON_TERMS = frozenset(
+    {"日以内", "以内", "期間", "場合", "前項", "本条", "同項", "以上", "以下", "末日"}
+)
 # A term ending in one of these is a time phrase, not a subject: ``契約終了後``
 # and ``5営業日`` say *when*, not *what*, so they cannot establish that two
 # clauses are talking about the same obligation.
@@ -436,8 +442,10 @@ def review_forward(
                         article=other.label,
                         evidence=sentence,
                         reason=(
-                            f"{article.label}は「{_requirement_value(item) or '要求どおり'}」としているが、"
-                            f"{other.label}は「{value.raw}」としており、同一事項について矛盾している。"
+                            f"{article.label}は"
+                            f"「{_requirement_value(item) or '要求どおり'}」としているが、"
+                            f"{other.label}は「{value.raw}」としており、"
+                            "同一事項について矛盾している。"
                         ),
                         confidence=0.8,
                         severity=item.severity,

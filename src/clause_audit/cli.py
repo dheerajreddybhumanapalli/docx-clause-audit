@@ -7,7 +7,6 @@ import os
 import sys
 from pathlib import Path
 
-from .extract import extract_checksheet
 from .llm import CachedClient, OpenAICompatibleClient
 from .pipeline import run_batch
 from .score import (
@@ -53,7 +52,10 @@ def _score(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="clause-audit",
-        description="Audit Japanese TPA contracts against a checksheet and write the findings as Word comments.",
+        description=(
+            "Audit Japanese TPA contracts against a checksheet and write "
+            "the findings as Word comments."
+        ),
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
