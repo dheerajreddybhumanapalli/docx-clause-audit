@@ -128,9 +128,19 @@ class DocumentModel:
 
 
 def parse_document(path: str | Path) -> DocumentModel:
-    """Parse a contract into preamble + articles."""
+    """Parse a contract file into preamble + articles."""
     path = Path(path)
-    document: DocxDocument = Document(str(path))
+    return build_model(Document(str(path)), path)
+
+
+def build_model(document: DocxDocument, path: str | Path) -> DocumentModel:
+    """Build the model from an already-open document.
+
+    Injection has to add comments to the *same* document instance it parsed:
+    a :class:`Run` from a second ``Document`` object is detached from the file
+    that gets saved, and the comment silently disappears.
+    """
+    path = Path(path)
 
     preamble_parts: list[str] = []
     articles: list[Article] = []

@@ -418,6 +418,7 @@ def review_forward(
                     severity=item.severity,
                     category=item.category,
                     requirement=item.requirement,
+                    anchor_hint=item.article,
                 )
             )
             continue
