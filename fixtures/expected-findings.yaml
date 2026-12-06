@@ -1,0 +1,357 @@
+# 人手による正解データ（ground truth）
+#
+# 作成方法: 各契約書を全条読みし、チェックシート 75 項目それぞれについて判定を記録した。
+# パイプラインの出力は参照していない。判定は「その条項が要求水準を満たしているか」で
+# あり、文面の一致ではない。
+#
+# verdict の定義:
+#   compliant      要求水準を満たしている
+#   altered        条項は存在するが、要求水準から改変されている
+#   missing        条項が存在しない
+#   contradictory  同一事項について矛盾する定めが併存している
+#
+# 本ファイルはスコアリングの唯一の基準である。チェックシートの文言から機械的に
+# 導出していないため、パイプラインの再現率・適合率を独立に測ることができる。
+
+meta:
+  authored_by: Dheeraj Reddy Bhumanapalli
+  authored_on: "2026-12-05"
+  item_count: 75
+  document_count: 3
+  total_judgements: 225
+
+documents:
+  tpa-01:
+    title: 医療事務受託基本契約書
+    counterparty: 青葉ヘルスサポート株式会社
+    verdicts:
+      CS-001: compliant
+      CS-002: compliant
+      CS-003: compliant
+      CS-004: compliant
+      CS-005: compliant
+      CS-006: compliant
+      CS-007: compliant
+      CS-008: compliant
+      CS-009: compliant
+      CS-010: compliant
+      CS-011: compliant
+      CS-012: compliant
+      CS-013: compliant
+      CS-014: compliant
+      CS-015: altered
+      CS-016: altered
+      CS-017: compliant
+      CS-018: compliant
+      CS-019: altered
+      CS-020: compliant
+      CS-021: compliant
+      CS-022: compliant
+      CS-023: compliant
+      CS-024: compliant
+      CS-025: compliant
+      CS-026: compliant
+      CS-027: compliant
+      CS-028: compliant
+      CS-029: compliant
+      CS-030: compliant
+      CS-031: compliant
+      CS-032: compliant
+      CS-033: compliant
+      CS-034: compliant
+      CS-035: compliant
+      CS-036: compliant
+      CS-037: compliant
+      CS-038: altered
+      CS-039: compliant
+      CS-040: compliant
+      CS-041: compliant
+      CS-042: compliant
+      CS-043: compliant
+      CS-044: compliant
+      CS-045: compliant
+      CS-046: contradictory
+      CS-047: compliant
+      CS-048: compliant
+      CS-049: compliant
+      CS-050: compliant
+      CS-051: compliant
+      CS-052: compliant
+      CS-053: compliant
+      CS-054: compliant
+      CS-055: missing
+      CS-056: missing
+      CS-057: missing
+      CS-058: compliant
+      CS-059: compliant
+      CS-060: compliant
+      CS-061: compliant
+      CS-062: compliant
+      CS-063: compliant
+      CS-064: altered
+      CS-065: compliant
+      CS-066: compliant
+      CS-067: compliant
+      CS-068: compliant
+      CS-069: compliant
+      CS-070: compliant
+      CS-071: compliant
+      CS-072: compliant
+      CS-073: compliant
+      CS-074: compliant
+      CS-075: compliant
+    defects:
+      - item: CS-015
+        verdict: altered
+        article: 第5条
+        note: 再委託を事前の書面承認制とせず、事後報告で足りるとしている。
+      - item: CS-016
+        verdict: altered
+        article: 第5条
+        note: 承認のない再委託を禁じる定めがない。
+      - item: CS-019
+        verdict: altered
+        article: 第6条
+        note: 支払期日が翌々月末日となっている。
+      - item: CS-038
+        verdict: altered
+        article: 第11条
+        note: 漏えい等の第一報が5営業日以内となっている。
+      - item: CS-046
+        verdict: contradictory
+        article: 第13条/第18条
+        note: 第13条は5年間、第18条は引継ぎ完了後3年間の保存としており、保存期間が矛盾する。
+      - item: CS-055
+        verdict: missing
+        article: "-"
+        note: 責任の上限条項が存在しない。
+      - item: CS-056
+        verdict: missing
+        article: "-"
+        note: 責任の上限条項が存在しないため、故意・重過失の除外も存在しない。
+      - item: CS-057
+        verdict: missing
+        article: "-"
+        note: 責任の上限条項が存在しないため、秘密保持違反の除外も存在しない。
+      - item: CS-064
+        verdict: altered
+        article: 第18条
+        note: 引継ぎ期間が180日以内となっている。
+
+  tpa-02:
+    title: 医療事務処理委託基本契約書
+    counterparty: 港南メディカルオペレーションズ合同会社
+    verdicts:
+      CS-001: compliant
+      CS-002: compliant
+      CS-003: compliant
+      CS-004: compliant
+      CS-005: compliant
+      CS-006: compliant
+      CS-007: compliant
+      CS-008: compliant
+      CS-009: compliant
+      CS-010: compliant
+      CS-011: compliant
+      CS-012: compliant
+      CS-013: compliant
+      CS-014: compliant
+      CS-015: compliant
+      CS-016: compliant
+      CS-017: compliant
+      CS-018: compliant
+      CS-019: compliant
+      CS-020: compliant
+      CS-021: altered
+      CS-022: compliant
+      CS-023: compliant
+      CS-024: compliant
+      CS-025: compliant
+      CS-026: altered
+      CS-027: compliant
+      CS-028: compliant
+      CS-029: compliant
+      CS-030: compliant
+      CS-031: compliant
+      CS-032: compliant
+      CS-033: compliant
+      CS-034: compliant
+      CS-035: compliant
+      CS-036: compliant
+      CS-037: compliant
+      CS-038: compliant
+      CS-039: compliant
+      CS-040: compliant
+      CS-041: compliant
+      CS-042: compliant
+      CS-043: contradictory
+      CS-044: compliant
+      CS-045: compliant
+      CS-046: compliant
+      CS-047: altered
+      CS-048: compliant
+      CS-049: compliant
+      CS-050: compliant
+      CS-051: compliant
+      CS-052: compliant
+      CS-053: compliant
+      CS-054: compliant
+      CS-055: compliant
+      CS-056: compliant
+      CS-057: compliant
+      CS-058: compliant
+      CS-059: compliant
+      CS-060: altered
+      CS-061: compliant
+      CS-062: compliant
+      CS-063: compliant
+      CS-064: compliant
+      CS-065: compliant
+      CS-066: compliant
+      CS-067: missing
+      CS-068: missing
+      CS-069: missing
+      CS-070: compliant
+      CS-071: compliant
+      CS-072: compliant
+      CS-073: compliant
+      CS-074: compliant
+      CS-075: compliant
+    defects:
+      - item: CS-021
+        verdict: altered
+        article: 第6条
+        note: 遅延損害金が年5パーセントとなっている。
+      - item: CS-026
+        verdict: altered
+        article: 第8条
+        note: 秘密保持義務の存続期間が3年間となっている。
+      - item: CS-043
+        verdict: contradictory
+        article: 第7条/第12条
+        note: 第7条は四半期ごとに立入調査を実施するとし、第12条は年1回としている。
+      - item: CS-047
+        verdict: altered
+        article: 第13条
+        note: 電磁的記録による保存を認めず、書面による保存に限るとしている。
+      - item: CS-060
+        verdict: altered
+        article: 第17条
+        note: 更新拒絶の通知期間が60日前となっている。
+      - item: CS-067
+        verdict: missing
+        article: "-"
+        note: 反社会的勢力の排除条項が存在しない。
+      - item: CS-068
+        verdict: missing
+        article: "-"
+        note: 反社会的勢力の排除条項が存在しないため、解除権も存在しない。
+      - item: CS-069
+        verdict: missing
+        article: "-"
+        note: 反社会的勢力の排除条項が存在しないため、損害賠償請求権も存在しない。
+
+  tpa-03:
+    title: 医療事務受託基本契約書
+    counterparty: 西日本クレームレビューサービス株式会社
+    verdicts:
+      CS-001: compliant
+      CS-002: compliant
+      CS-003: compliant
+      CS-004: compliant
+      CS-005: compliant
+      CS-006: compliant
+      CS-007: compliant
+      CS-008: compliant
+      CS-009: compliant
+      CS-010: compliant
+      CS-011: compliant
+      CS-012: compliant
+      CS-013: altered
+      CS-014: compliant
+      CS-015: compliant
+      CS-016: compliant
+      CS-017: compliant
+      CS-018: compliant
+      CS-019: altered
+      CS-020: compliant
+      CS-021: compliant
+      CS-022: compliant
+      CS-023: compliant
+      CS-024: compliant
+      CS-025: compliant
+      CS-026: compliant
+      CS-027: compliant
+      CS-028: compliant
+      CS-029: compliant
+      CS-030: compliant
+      CS-031: compliant
+      CS-032: compliant
+      CS-033: compliant
+      CS-034: compliant
+      CS-035: compliant
+      CS-036: compliant
+      CS-037: compliant
+      CS-038: altered
+      CS-039: compliant
+      CS-040: compliant
+      CS-041: compliant
+      CS-042: compliant
+      CS-043: compliant
+      CS-044: altered
+      CS-045: compliant
+      CS-046: compliant
+      CS-047: compliant
+      CS-048: compliant
+      CS-049: compliant
+      CS-050: compliant
+      CS-051: compliant
+      CS-052: compliant
+      CS-053: compliant
+      CS-054: compliant
+      CS-055: contradictory
+      CS-056: compliant
+      CS-057: compliant
+      CS-058: compliant
+      CS-059: compliant
+      CS-060: compliant
+      CS-061: compliant
+      CS-062: compliant
+      CS-063: compliant
+      CS-064: compliant
+      CS-065: compliant
+      CS-066: altered
+      CS-067: compliant
+      CS-068: compliant
+      CS-069: compliant
+      CS-070: compliant
+      CS-071: compliant
+      CS-072: compliant
+      CS-073: compliant
+      CS-074: compliant
+      CS-075: compliant
+    defects:
+      - item: CS-013
+        verdict: altered
+        article: 第4条
+        note: 研修の修了を要件とせず、知識及び経験を有する者としている。
+      - item: CS-019
+        verdict: altered
+        article: 第6条
+        note: 支払期日が翌月15日となっている。
+      - item: CS-038
+        verdict: altered
+        article: 第11条
+        note: 漏えい等の第一報が30日以内となっている。
+      - item: CS-044
+        verdict: altered
+        article: 第12条
+        note: 立入調査の事前通知期間が5営業日前となっている。
+      - item: CS-055
+        verdict: contradictory
+        article: 第15条/第16条
+        note: 第15条は6か月分、第16条は12か月分を上限としており、上限額が矛盾する。
+      - item: CS-066
+        verdict: altered
+        article: 第19条
+        note: 消去した旨の証明書の提出が定められていない。
