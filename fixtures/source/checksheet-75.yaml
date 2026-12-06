@@ -1,0 +1,587 @@
+# 監査チェックシート（75 項目）
+#
+# 著者用ソース。このファイルから fixtures/checksheet-75.docx（表形式の文書）を生成し、
+# 抽出ステージはその .docx を読む。YAML を直接パイプラインに渡さないこと。
+#
+# 全項目は架空のモデル条項（fixtures/master-agreement.md）から導出した。
+# 実在の保険者・TPA・行政機関とは関係がない。
+
+meta:
+  title: 医療事務受託契約 監査チェックシート
+  version: "1.0"
+  basis: fixtures/master-agreement.md
+  item_count: 75
+
+items:
+  # ---- R-01 目的 -----------------------------------------------------------
+  - id: CS-001
+    article: 第1条
+    heading: 目的
+    category: 目的
+    severity: 高
+    requirement: 契約の目的として医療事務の受託であることが特定されていること
+    evidence_hint: 目的条項に「医療事務」「受託」の語があるか
+  - id: CS-002
+    article: 第1条
+    heading: 目的
+    category: 目的
+    severity: 中
+    requirement: 委託業務の種類（点検・審査・請求事務）が列挙されていること
+    evidence_hint: 業務の列挙が目的条項又は範囲条項にあるか
+  - id: CS-003
+    article: 第1条
+    heading: 目的
+    category: 目的
+    severity: 低
+    requirement: 契約当事者が名称により特定されていること
+    evidence_hint: 前文又は目的条項に当事者名があるか
+
+  # ---- R-02 定義 -----------------------------------------------------------
+  - id: CS-004
+    article: 第2条
+    heading: 定義
+    category: 定義
+    severity: 中
+    requirement: 「委託業務」が定義されていること
+    evidence_hint: 定義条項に委託業務の定義があるか
+  - id: CS-005
+    article: 第2条
+    heading: 定義
+    category: 定義
+    severity: 高
+    requirement: 「個人データ」が法令の規定を引用して定義されていること
+    evidence_hint: 個人情報保護法の条項を引用しているか
+  - id: CS-006
+    article: 第2条
+    heading: 定義
+    category: 定義
+    severity: 中
+    requirement: 「再委託」が定義されていること
+    evidence_hint: 再委託の定義又はこれに相当する定めがあるか
+  - id: CS-007
+    article: 第2条
+    heading: 定義
+    category: 定義
+    severity: 低
+    requirement: 「秘密情報」が定義されていること
+    evidence_hint: 秘密情報の定義があるか
+
+  # ---- R-03 業務の範囲 -----------------------------------------------------
+  - id: CS-008
+    article: 第3条
+    heading: 業務の範囲
+    category: 業務範囲
+    severity: 高
+    requirement: 委託業務の範囲が別紙又は条項により特定されていること
+    evidence_hint: 別紙の引用又は業務の列挙があるか
+  - id: CS-009
+    article: 第3条
+    heading: 業務の範囲
+    category: 業務範囲
+    severity: 中
+    requirement: 範囲外の業務は別途書面による合意を要することが定められていること
+    evidence_hint: 範囲外業務の取扱いが明記されているか
+  - id: CS-010
+    article: 第3条
+    heading: 業務の範囲
+    category: 業務範囲
+    severity: 低
+    requirement: 業務範囲の変更手続が定められていること
+    evidence_hint: 変更時の書面合意又は覚書の定めがあるか
+
+  # ---- R-04 業務の遂行方法 -------------------------------------------------
+  - id: CS-011
+    article: 第4条
+    heading: 業務の遂行
+    category: 遂行方法
+    severity: 高
+    requirement: 法令及び厚生労働省告示・通知の遵守が定められていること
+    evidence_hint: 遵守すべき規範として法令・告示・通知が列挙されているか
+  - id: CS-012
+    article: 第4条
+    heading: 業務の遂行
+    category: 遂行方法
+    severity: 中
+    requirement: 医療情報システムの安全管理に関するガイドラインの遵守が定められていること
+    evidence_hint: ガイドラインの名称が明記されているか
+  - id: CS-013
+    article: 第4条
+    heading: 業務の遂行
+    category: 遂行方法
+    severity: 中
+    requirement: 研修を修了した者又は有資格者を従事させることが定められていること
+    evidence_hint: 要員の資格・研修要件があるか
+  - id: CS-014
+    article: 第4条
+    heading: 業務の遂行
+    category: 遂行方法
+    severity: 低
+    requirement: 業務手順書の整備が定められていること
+    evidence_hint: 手順書の作成・更新の定めがあるか
+
+  # ---- R-05 再委託 ---------------------------------------------------------
+  - id: CS-015
+    article: 第5条
+    heading: 再委託
+    category: 再委託
+    severity: 高
+    requirement: 再委託には委託者の書面による事前の承認を要すること
+    evidence_hint: 「事前」「書面」「承認」の三要素が揃っているか
+  - id: CS-016
+    article: 第5条
+    heading: 再委託
+    category: 再委託
+    severity: 高
+    requirement: 承認を受けていない再委託が禁止されていること
+    evidence_hint: 無承認の再委託を禁じる文言があるか
+  - id: CS-017
+    article: 第5条
+    heading: 再委託
+    category: 再委託
+    severity: 中
+    requirement: 再委託先の行為について受託者が委託者に対し責任を負うこと
+    evidence_hint: 再委託先の行為の帰責が明記されているか
+  - id: CS-018
+    article: 第5条
+    heading: 再委託
+    category: 再委託
+    severity: 中
+    requirement: 再委託先における安全管理措置の確認が定められていること
+    evidence_hint: 再委託先の監督・確認義務があるか
+
+  # ---- R-06 委託料及び支払方法 ---------------------------------------------
+  - id: CS-019
+    article: 第6条
+    heading: 委託料
+    category: 委託料
+    severity: 高
+    requirement: 委託料の支払期日が翌月末日であること
+    evidence_hint: 締め日と支払期日を確認する。翌々月末日等は不適合
+  - id: CS-020
+    article: 第6条
+    heading: 委託料
+    category: 委託料
+    severity: 中
+    requirement: 委託料の算定方法が定められていること
+    evidence_hint: 単価・出来高・定額の別が明記されているか
+  - id: CS-021
+    article: 第6条
+    heading: 委託料
+    category: 委託料
+    severity: 中
+    requirement: 支払遅延時の遅延損害金が年14.6パーセントと定められていること
+    evidence_hint: 遅延損害金の利率があるか
+  - id: CS-022
+    article: 第6条
+    heading: 委託料
+    category: 委託料
+    severity: 低
+    requirement: 委託料の改定手続が定められていること
+    evidence_hint: 改定時の協議・通知の定めがあるか
+
+  # ---- R-07 業務報告 -------------------------------------------------------
+  - id: CS-023
+    article: 第7条
+    heading: 業務報告
+    category: 報告
+    severity: 高
+    requirement: 月次の業務報告書の提出が定められていること
+    evidence_hint: 報告頻度が月次であるか
+  - id: CS-024
+    article: 第7条
+    heading: 業務報告
+    category: 報告
+    severity: 中
+    requirement: 四半期ごとの業務レビューの開催が定められていること
+    evidence_hint: レビュー頻度が四半期であるか
+  - id: CS-025
+    article: 第7条
+    heading: 業務報告
+    category: 報告
+    severity: 低
+    requirement: 報告書の様式及び提出方法が定められていること
+    evidence_hint: 様式・提出先の定めがあるか
+
+  # ---- R-08 秘密保持 -------------------------------------------------------
+  - id: CS-026
+    article: 第8条
+    heading: 秘密保持
+    category: 秘密保持
+    severity: 高
+    requirement: 秘密保持義務が契約終了後5年間存続すること
+    evidence_hint: 存続期間の年数を確認する。5年未満は不適合
+  - id: CS-027
+    article: 第8条
+    heading: 秘密保持
+    category: 秘密保持
+    severity: 中
+    requirement: 法令又は裁判所の命令による開示の例外が定められていること
+    evidence_hint: 例外事由があるか
+  - id: CS-028
+    article: 第8条
+    heading: 秘密保持
+    category: 秘密保持
+    severity: 中
+    requirement: 秘密情報の複製及び第三者提供が制限されていること
+    evidence_hint: 複製・提供の制限文言があるか
+  - id: CS-029
+    article: 第8条
+    heading: 秘密保持
+    category: 秘密保持
+    severity: 低
+    requirement: 従事者に対する秘密保持の周知義務が定められていること
+    evidence_hint: 従事者への周知・誓約の定めがあるか
+
+  # ---- R-09 個人情報の取扱い -----------------------------------------------
+  - id: CS-030
+    article: 第9条
+    heading: 個人情報
+    category: 個人情報
+    severity: 高
+    requirement: 個人データの利用目的が特定されていること
+    evidence_hint: 利用目的の特定文言があるか
+  - id: CS-031
+    article: 第9条
+    heading: 個人情報
+    category: 個人情報
+    severity: 高
+    requirement: 目的外利用が禁止されていること
+    evidence_hint: 目的外利用の禁止文言があるか
+  - id: CS-032
+    article: 第9条
+    heading: 個人情報
+    category: 個人情報
+    severity: 高
+    requirement: 委託者の指示に従って個人データを取り扱う義務が定められていること
+    evidence_hint: 委託者の指示に従う旨があるか
+  - id: CS-033
+    article: 第9条
+    heading: 個人情報
+    category: 個人情報
+    severity: 中
+    requirement: 委託者の事前の承認なく第三者提供してはならないことが定められていること
+    evidence_hint: 第三者提供の制限があるか
+
+  # ---- R-10 安全管理措置 ---------------------------------------------------
+  - id: CS-034
+    article: 第10条
+    heading: 安全管理措置
+    category: 安全管理
+    severity: 高
+    requirement: 組織的・人的・物理的・技術的の4区分の安全管理措置が定められていること
+    evidence_hint: 4区分が網羅されているか
+  - id: CS-035
+    article: 第10条
+    heading: 安全管理措置
+    category: 安全管理
+    severity: 中
+    requirement: 安全管理措置の実施状況を年1回点検し見直すことが定められていること
+    evidence_hint: 点検頻度が年1回であるか
+  - id: CS-036
+    article: 第10条
+    heading: 安全管理措置
+    category: 安全管理
+    severity: 中
+    requirement: 従事者に対する教育及び訓練が定められていること
+    evidence_hint: 教育・訓練の定めがあるか
+  - id: CS-037
+    article: 第10条
+    heading: 安全管理措置
+    category: 安全管理
+    severity: 低
+    requirement: 個人データへのアクセス権限の管理が定められていること
+    evidence_hint: 権限管理・最小権限の定めがあるか
+
+  # ---- R-11 漏えい等の通知 -------------------------------------------------
+  - id: CS-038
+    article: 第11条
+    heading: 漏えい
+    category: 漏えい通知
+    severity: 高
+    requirement: 漏えい等を認識したときは72時間以内に委託者へ第一報を通知すること
+    evidence_hint: 第一報の期限を確認する。72時間超は不適合
+  - id: CS-039
+    article: 第11条
+    heading: 漏えい
+    category: 漏えい通知
+    severity: 高
+    requirement: 原因究明及び再発防止策を報告することが定められていること
+    evidence_hint: 原因究明・再発防止の定めがあるか
+  - id: CS-040
+    article: 第11条
+    heading: 漏えい
+    category: 漏えい通知
+    severity: 中
+    requirement: 被害の拡大防止措置を講ずることが定められていること
+    evidence_hint: 拡大防止措置の定めがあるか
+  - id: CS-041
+    article: 第11条
+    heading: 漏えい
+    category: 漏えい通知
+    severity: 中
+    requirement: 委託者に対する詳細報告書の提出が定められていること
+    evidence_hint: 報告書の提出義務があるか
+
+  # ---- R-12 立入調査 -------------------------------------------------------
+  - id: CS-042
+    article: 第12条
+    heading: 立入調査
+    category: 立入調査
+    severity: 高
+    requirement: 委託者が受託者の事業所に立ち入り調査できることが定められていること
+    evidence_hint: 立入調査権があるか
+  - id: CS-043
+    article: 第12条
+    heading: 立入調査
+    category: 立入調査
+    severity: 中
+    requirement: 立入調査は年1回行うことが定められていること
+    evidence_hint: 頻度が年1回であるか
+  - id: CS-044
+    article: 第12条
+    heading: 立入調査
+    category: 立入調査
+    severity: 中
+    requirement: 立入調査の事前通知期間が10営業日前であること
+    evidence_hint: 通知期間を確認する
+  - id: CS-045
+    article: 第12条
+    heading: 立入調査
+    category: 立入調査
+    severity: 低
+    requirement: 受託者の立入調査への協力義務が定められていること
+    evidence_hint: 協力義務の文言があるか
+
+  # ---- R-13 帳簿及び記録の保存 ---------------------------------------------
+  - id: CS-046
+    article: 第13条
+    heading: 帳簿
+    category: 帳簿保存
+    severity: 高
+    requirement: 帳簿及び記録を契約終了後5年間保存することが定められていること
+    evidence_hint: 保存期間を確認する。5年未満は不適合
+  - id: CS-047
+    article: 第13条
+    heading: 帳簿
+    category: 帳簿保存
+    severity: 中
+    requirement: 電磁的記録による保存が認められていること
+    evidence_hint: 電磁的記録の定めがあるか
+  - id: CS-048
+    article: 第13条
+    heading: 帳簿
+    category: 帳簿保存
+    severity: 低
+    requirement: 保存場所の届出が定められていること
+    evidence_hint: 保存場所の届出義務があるか
+
+  # ---- R-14 知的財産権 -----------------------------------------------------
+  - id: CS-049
+    article: 第14条
+    heading: 知的財産
+    category: 知的財産
+    severity: 中
+    requirement: 成果物の著作権が委託者に帰属することが定められていること
+    evidence_hint: 権利帰属の定めがあるか
+  - id: CS-050
+    article: 第14条
+    heading: 知的財産
+    category: 知的財産
+    severity: 中
+    requirement: 成果物が第三者の権利を侵害しないことの保証が定められていること
+    evidence_hint: 非侵害保証があるか
+  - id: CS-051
+    article: 第14条
+    heading: 知的財産
+    category: 知的財産
+    severity: 低
+    requirement: 成果物の引渡し方法が定められていること
+    evidence_hint: 引渡しの定めがあるか
+
+  # ---- R-15 損害賠償 -------------------------------------------------------
+  - id: CS-052
+    article: 第15条
+    heading: 損害賠償
+    category: 損害賠償
+    severity: 高
+    requirement: 受託者の故意又は過失による損害の賠償責任が定められていること
+    evidence_hint: 賠償責任の発生要件があるか
+  - id: CS-053
+    article: 第15条
+    heading: 損害賠償
+    category: 損害賠償
+    severity: 中
+    requirement: 賠償の範囲が相当因果関係のある損害に限定されていること
+    evidence_hint: 相当因果関係の文言があるか
+  - id: CS-054
+    article: 第15条
+    heading: 損害賠償
+    category: 損害賠償
+    severity: 低
+    requirement: 受託者の善管注意義務が定められていること
+    evidence_hint: 善管注意義務の文言があるか
+
+  # ---- R-16 責任の上限 -----------------------------------------------------
+  - id: CS-055
+    article: 第16条
+    heading: 責任の上限
+    category: 責任上限
+    severity: 高
+    requirement: 賠償責任の上限が過去12か月分の委託料であることが定められていること
+    evidence_hint: 上限の算定基礎を確認する
+  - id: CS-056
+    article: 第16条
+    heading: 責任の上限
+    category: 責任上限
+    severity: 高
+    requirement: 故意又は重過失による場合に上限を適用しないことが定められていること
+    evidence_hint: 故意・重過失の除外があるか
+  - id: CS-057
+    article: 第16条
+    heading: 責任の上限
+    category: 責任上限
+    severity: 中
+    requirement: 秘密保持義務違反について上限を適用しないことが定められていること
+    evidence_hint: 秘密保持違反の除外があるか
+
+  # ---- R-17 契約期間及び更新 -----------------------------------------------
+  - id: CS-058
+    article: 第17条
+    heading: 契約期間
+    category: 契約期間
+    severity: 高
+    requirement: 契約期間が1年であることが定められていること
+    evidence_hint: 有効期間の年数を確認する
+  - id: CS-059
+    article: 第17条
+    heading: 契約期間
+    category: 契約期間
+    severity: 中
+    requirement: 期間満了時に自動更新されることが定められていること
+    evidence_hint: 自動更新の定めがあるか
+  - id: CS-060
+    article: 第17条
+    heading: 契約期間
+    category: 契約期間
+    severity: 中
+    requirement: 更新拒絶の通知を30日前までに行うことが定められていること
+    evidence_hint: 更新拒絶の通知期間を確認する
+
+  # ---- R-18 契約の解除 -----------------------------------------------------
+  - id: CS-061
+    article: 第18条
+    heading: 解除
+    category: 解除
+    severity: 中
+    requirement: 30日前の書面通知による任意解除が定められていること
+    evidence_hint: 任意解除の通知期間を確認する
+  - id: CS-062
+    article: 第18条
+    heading: 解除
+    category: 解除
+    severity: 高
+    requirement: 重大な契約違反がある場合に催告なく解除できることが定められていること
+    evidence_hint: 催告によらない解除の定めがあるか
+  - id: CS-063
+    article: 第18条
+    heading: 解除
+    category: 解除
+    severity: 中
+    requirement: 支払不能又は破産等の場合に解除できることが定められていること
+    evidence_hint: 支払不能・破産等の解除事由があるか
+
+  # ---- R-19 業務の引継ぎ ---------------------------------------------------
+  - id: CS-064
+    article: 第19条
+    heading: 引継ぎ
+    category: 引継ぎ
+    severity: 高
+    requirement: 契約終了後90日以内に委託業務を引き継ぐことが定められていること
+    evidence_hint: 引継ぎ期間を確認する
+  - id: CS-065
+    article: 第19条
+    heading: 引継ぎ
+    category: 引継ぎ
+    severity: 高
+    requirement: 個人データを委託者に返還し又は消去することが定められていること
+    evidence_hint: 返還・消去の定めがあるか
+  - id: CS-066
+    article: 第19条
+    heading: 引継ぎ
+    category: 引継ぎ
+    severity: 中
+    requirement: 消去した旨の証明書を提出することが定められていること
+    evidence_hint: 証明書の提出義務があるか
+
+  # ---- R-20 反社会的勢力の排除 ---------------------------------------------
+  - id: CS-067
+    article: 第20条
+    heading: 反社会的勢力
+    category: 反社排除
+    severity: 高
+    requirement: 反社会的勢力に該当しないことの表明保証が定められていること
+    evidence_hint: 表明保証の文言があるか
+  - id: CS-068
+    article: 第20条
+    heading: 反社会的勢力
+    category: 反社排除
+    severity: 高
+    requirement: 反社会的勢力に該当した場合に催告なく解除できることが定められていること
+    evidence_hint: 解除権があるか
+  - id: CS-069
+    article: 第20条
+    heading: 反社会的勢力
+    category: 反社排除
+    severity: 中
+    requirement: 反社会的勢力の排除に係る損害賠償請求権が定められていること
+    evidence_hint: 損害賠償の定めがあるか
+
+  # ---- R-21 利益相反 -------------------------------------------------------
+  - id: CS-070
+    article: 第21条
+    heading: 利益相反
+    category: 利益相反
+    severity: 中
+    requirement: 競合事業者との取引を事前に書面で届け出ることが定められていること
+    evidence_hint: 事前届出の定めがあるか
+  - id: CS-071
+    article: 第21条
+    heading: 利益相反
+    category: 利益相反
+    severity: 低
+    requirement: 利益相反のおそれがある場合の協議が定められていること
+    evidence_hint: 協議義務があるか
+
+  # ---- R-22 通知 -----------------------------------------------------------
+  - id: CS-072
+    article: 第22条
+    heading: 通知
+    category: 通知
+    severity: 中
+    requirement: 通知は書留郵便又は電子メールにより行うことが定められていること
+    evidence_hint: 通知手段を確認する
+  - id: CS-073
+    article: 第22条
+    heading: 通知
+    category: 通知
+    severity: 低
+    requirement: 通知の到達推定が定められていること
+    evidence_hint: 到達推定の定めがあるか
+
+  # ---- R-23 準拠法及び管轄 -------------------------------------------------
+  - id: CS-074
+    article: 第23条
+    heading: 準拠法
+    category: 準拠法
+    severity: 中
+    requirement: 日本法を準拠法とし東京地方裁判所を専属的合意管轄とすることが定められていること
+    evidence_hint: 準拠法と管轄裁判所を確認する
+
+  # ---- R-24 協議 -----------------------------------------------------------
+  - id: CS-075
+    article: 第24条
+    heading: 協議
+    category: 協議
+    severity: 低
+    requirement: 定めのない事項又は疑義が生じた事項を誠実に協議することが定められていること
+    evidence_hint: 協議条項があるか
