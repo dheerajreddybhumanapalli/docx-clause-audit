@@ -120,7 +120,7 @@ def build_checksheet(source: Path) -> Path:
     table.style = "Table Grid"
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     header = ["項番", "条項", "カテゴリ", "要求事項", "重要度"]
-    for cell, text in zip(table.rows[0].cells, header):
+    for cell, text in zip(table.rows[0].cells, header, strict=True):
         cell.text = ""
         run = cell.paragraphs[0].add_run(text)
         run.bold = True
@@ -135,14 +135,14 @@ def build_checksheet(source: Path) -> Path:
             item["requirement"],
             item["severity"],
         ]
-        for cell, value in zip(cells, values):
+        for cell, value in zip(cells, values, strict=True):
             cell.text = ""
             run = cell.paragraphs[0].add_run(value)
             run.font.size = Pt(9)
 
     widths = [Cm(2.0), Cm(3.2), Cm(2.4), Cm(8.4), Cm(1.4)]
     for row in table.rows:
-        for cell, width in zip(row.cells, widths):
+        for cell, width in zip(row.cells, widths, strict=True):
             cell.width = width
 
     out = FIXTURES / "checksheet-75.docx"

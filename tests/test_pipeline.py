@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 
 import pytest
+from docx import Document
 
+from clause_audit.extract import extract_checksheet
 from clause_audit.pipeline import make_judge, run_batch, run_one
 from clause_audit.review import OfflineJudge, ReviewConfig
 from clause_audit.score import load_expected, score_directory
@@ -46,7 +48,12 @@ def test_findings_record_is_consistent_with_the_comments(runs) -> None:
 
 def test_counts_cover_every_item(runs) -> None:
     results, _ = runs
-    assert results[0].counts == {"compliant": 64, "altered": 7, "missing": 3, "contradictory": 1}
+    assert results[0].counts == {
+        "compliant": 64,
+        "altered": 7,
+        "missing": 3,
+        "contradictory": 1,
+    }
 
 
 def test_pipeline_output_scores_against_ground_truth(runs) -> None:
@@ -72,14 +79,10 @@ def test_unknown_backend_is_rejected() -> None:
 
 def test_run_one_accepts_a_custom_author(tmp_path) -> None:
     run = run_one(CONTRACTS[0], _items(), tmp_path, author="Dheeraj")
-    from docx import Document
-
     assert {c.author for c in Document(str(run.reviewed)).comments} == {"Dheeraj"}
 
 
 def _items():
-    from clause_audit.extract import extract_checksheet
-
     return extract_checksheet(FIXTURES / "checksheet-75.docx").items
 
 

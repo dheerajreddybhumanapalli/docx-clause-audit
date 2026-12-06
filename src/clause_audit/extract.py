@@ -23,6 +23,8 @@ import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from docx import Document
+
 ID_PATTERN = re.compile(r"^CS-\d{3}$")
 ARTICLE_PATTERN = re.compile(r"^第(?P<number>\d+)条\s*(?:[（(]\s*(?P<heading>[^）)]*?)\s*[）)])?$")
 SEVERITIES = {"高", "中", "低"}
@@ -128,20 +130,17 @@ def _map_headers(header_cells: list[str]) -> dict[int, str]:
 
 
 def _extract_offline(path: Path) -> ExtractionResult:
-    from docx import Document
-
     if path.suffix.lower() != ".docx":
         raise ExtractionError(
-            f"offline バックエンドは .docx のみ対応（{path.suffix}）。PDF は azure バックエンドを使う。"
+            f"offline バックエンドは .docx のみ対応（{path.suffix}）。"
+            "PDF は azure バックエンドを使う。"
         )
 
     document = Document(str(path))
     if not document.tables:
         raise ExtractionError(f"{path.name}: 表が見つからない")
 
-    table = next(
-        (t for t in document.tables if _looks_like_checksheet(t)), document.tables[0]
-    )
+    table = next((t for t in document.tables if _looks_like_checksheet(t)), document.tables[0])
     rows = [[_clean(cell.text) for cell in row.cells] for row in table.rows]
     if not rows:
         raise ExtractionError(f"{path.name}: 表が空")
@@ -153,7 +152,10 @@ def _extract_offline(path: Path) -> ExtractionResult:
     for row in rows[1:]:
         if not any(row):
             continue
-        values = {field_name: row[index] if index < len(row) else "" for index, field_name in mapping.items()}
+        values = {
+            field_name: row[index] if index < len(row) else ""
+            for index, field_name in mapping.items()
+        }
         try:
             items.append(_build_item(values, row_id=values.get("id", "<no id>"), confidence=1.0))
         except ExtractionError as exc:
@@ -176,8 +178,12 @@ def _looks_like_checksheet(table) -> bool:
 def _extract_azure(path: Path) -> ExtractionResult:
     """Production path: prebuilt-layout, tables and cell confidences."""
     try:
-        from azure.ai.documentintelligence import DocumentIntelligenceClient  # type: ignore[import-not-found]
-        from azure.core.credentials import AzureKeyCredential  # type: ignore[import-not-found]
+        from azure.ai.documentintelligence import (  # noqa: PLC0415  # type: ignore[import-not-found]
+            DocumentIntelligenceClient,
+        )
+        from azure.core.credentials import (  # noqa: PLC0415  # type: ignore[import-not-found]
+            AzureKeyCredential,
+        )
     except ImportError as exc:  # pragma: no cover - optional dependency
         raise ExtractionError(
             "azure バックエンドには azure-ai-documentintelligence が必要。"
@@ -200,7 +206,10 @@ def _extract_azure(path: Path) -> ExtractionResult:
         grid: dict[int, dict[int, tuple[str, float]]] = {}
         for cell in table.cells:
             confidence = float(getattr(cell, "confidence", 1.0) or 1.0)
-            grid.setdefault(cell.row_index, {})[cell.column_index] = (_clean(cell.content), confidence)
+            grid.setdefault(cell.row_index, {})[cell.column_index] = (
+                _clean(cell.content),
+                confidence,
+            )
 
         if 0 not in grid:
             continue
@@ -215,11 +224,15 @@ def _extract_azure(path: Path) -> ExtractionResult:
                 continue
             row = grid[row_index]
             values = {field_name: row[i][0] for i, field_name in mapping.items() if i in row}
-            confidence = min(
-                (row[i][1] for i in mapping if i in row), default=1.0
-            )
+            confidence = min((row[i][1] for i in mapping if i in row), default=1.0)
             try:
-                items.append(_build_item(values, row_id=values.get("id", "<no id>"), confidence=confidence))
+                items.append(
+                    _build_item(
+                        values,
+                        row_id=values.get("id", "<no id>"),
+                        confidence=confidence,
+                    )
+                )
             except ExtractionError as exc:
                 warnings.append(str(exc))
 

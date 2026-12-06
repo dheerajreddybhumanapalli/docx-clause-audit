@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from clause_audit.inject import inject_comments
 from clause_audit.docmodel import parse_document
 from clause_audit.extract import ChecksheetItem, extract_checksheet
+from clause_audit.inject import inject_comments
 from clause_audit.review import COMPLIANT, review_document
 from clause_audit.score import (
     aggregate,

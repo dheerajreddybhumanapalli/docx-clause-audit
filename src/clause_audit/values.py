@@ -77,7 +77,7 @@ def _num(raw: float) -> str:
 
 
 class Value:
-    __slots__ = ("family", "canonical", "raw")
+    __slots__ = ("canonical", "family", "raw")
 
     def __init__(self, family: str, canonical: str, raw: str) -> None:
         self.family = family

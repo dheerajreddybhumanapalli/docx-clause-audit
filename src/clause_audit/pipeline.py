@@ -16,12 +16,12 @@ from .docmodel import parse_document
 from .extract import ChecksheetItem, extract_checksheet
 from .inject import InjectionReport, inject_comments
 from .review import (
+    Finding,
     Judge,
     LLMJudge,
     Observation,
     OfflineJudge,
     ReviewConfig,
-    Finding,
     compute_boilerplate,
     review_document,
 )
@@ -64,6 +64,7 @@ def run_one(
     contract: str | Path,
     items: list[ChecksheetItem],
     out_dir: str | Path,
+    *,
     judge: Judge | None = None,
     config: ReviewConfig | None = None,
     author: str | None = None,
@@ -151,7 +152,4 @@ def run_batch(
     config = ReviewConfig()
     config.boilerplate = compute_boilerplate([item.requirement for item in items])
     judge = make_judge(backend, config, client)
-    return [
-        run_one(contract, items, out_dir, judge=judge, config=config)
-        for contract in contracts
-    ]
+    return [run_one(contract, items, out_dir, judge=judge, config=config) for contract in contracts]

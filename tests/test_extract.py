@@ -38,7 +38,9 @@ def test_fields_are_validated_not_coerced(result) -> None:
 
 def test_extraction_matches_the_authored_source(result) -> None:
     """Fidelity check: the document round-trips the authored instrument."""
-    source = yaml.safe_load((FIXTURES / "source" / "checksheet-75.yaml").read_text(encoding="utf-8"))
+    source = yaml.safe_load(
+        (FIXTURES / "source" / "checksheet-75.yaml").read_text(encoding="utf-8")
+    )
     expected = {row["id"]: row for row in source["items"]}
     assert set(expected) == {item.id for item in result.items}
 
@@ -62,9 +64,13 @@ def test_missing_column_is_rejected(tmp_path: Path) -> None:
     path = tmp_path / "broken.docx"
     document = Document()
     table = document.add_table(rows=2, cols=4)
-    for cell, text in zip(table.rows[0].cells, ["項番", "条項", "カテゴリ", "要求事項"]):
+    for cell, text in zip(
+        table.rows[0].cells, ["項番", "条項", "カテゴリ", "要求事項"], strict=True
+    ):
         cell.text = text
-    for cell, text in zip(table.rows[1].cells, ["CS-001", "第1条（目的）", "目的", "何か"]):
+    for cell, text in zip(
+        table.rows[1].cells, ["CS-001", "第1条（目的）", "目的", "何か"], strict=True
+    ):
         cell.text = text
     document.save(str(path))
 
@@ -76,9 +82,15 @@ def test_bad_severity_is_reported_not_swallowed(tmp_path: Path) -> None:
     path = tmp_path / "severity.docx"
     document = Document()
     table = document.add_table(rows=2, cols=5)
-    for cell, text in zip(table.rows[0].cells, ["項番", "条項", "カテゴリ", "要求事項", "重要度"]):
+    for cell, text in zip(
+        table.rows[0].cells, ["項番", "条項", "カテゴリ", "要求事項", "重要度"], strict=True
+    ):
         cell.text = text
-    for cell, text in zip(table.rows[1].cells, ["CS-001", "第1条（目的）", "目的", "目的が特定されていること", "最高"]):
+    for cell, text in zip(
+        table.rows[1].cells,
+        ["CS-001", "第1条（目的）", "目的", "目的が特定されていること", "最高"],
+        strict=True,
+    ):
         cell.text = text
     document.save(str(path))
 
