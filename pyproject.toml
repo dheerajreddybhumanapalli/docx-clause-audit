@@ -4,41 +4,56 @@ build-backend = "hatchling.build"
 
 [project]
 name = "docx-clause-audit"
-version = "0.1.0"
-description = "Clean-room demo: clause-level audit of Japanese healthcare-outsourcing agreements with inline Word comments."
+version = "0.2.0"
+description = "Clean-room reference implementation: checksheet-driven review of Japanese agreements with Word comments."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.10"
 license = { text = "MIT" }
+authors = [{ name = "Contributors" }]
+keywords = ["legal-tech", "contract-review", "docx", "streamlit", "azure-openai"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
 dependencies = [
     "python-docx==1.2.0",
-    "PyYAML>=6.0",
+    "lxml>=5.0",
+    "requests>=2.31",
+    "msal>=1.28",
+    "python-dotenv>=1.0",
+    "openpyxl>=3.1",
 ]
 
 [project.optional-dependencies]
+app = ["streamlit>=1.36", "openai>=1.40", "boto3>=1.34", "pypdf>=5.0"]
+azure = ["azure-ai-documentintelligence>=1.0.0"]
+tracing = ["langsmith>=0.1.100"]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
-[project.scripts]
-clause-audit = "clause_audit.cli:main"
-
 [tool.hatch.build.targets.wheel]
-packages = ["src/clause_audit"]
+packages = ["core", "jobs"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["."]
 addopts = "-q"
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
-src = ["src", "tests", "scripts", "notebooks"]
+target-version = "py310"
+src = ["core", "jobs", "tests", "notebooks"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "SIM", "PL", "ISC"]
-ignore = ["PLR0913", "PLR2004"]
+select = ["E", "F", "W", "B", "UP", "SIM", "PL", "ISC"]
+ignore = [
+    "PLR0913",
+    "PLR2004",
+    # Optional integrations (streamlit, msal, boto3, langsmith, Azure) are
+    # imported lazily so the core modules stay importable without them.
+    "PLC0415",
+]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["PLR2004"]
-# Databricks magic cells: `# MAGIC` lines are prose and cannot be wrapped freely,
-# and the sys.path bootstrap must precede the import it enables.
 "notebooks/*" = ["E501", "E402"]

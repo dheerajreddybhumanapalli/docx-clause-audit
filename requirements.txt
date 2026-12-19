@@ -1,0 +1,30 @@
+# Deployment dependencies. Versions are pinned; bump them deliberately.
+# `pip install -r requirements.txt` is enough for both the web app and the jobs.
+
+# Web application
+streamlit==1.41.1
+python-dotenv==1.0.1
+
+# LLM (Azure OpenAI, OpenAI-compatible client)
+openai==1.59.6
+
+# Documents
+python-docx==1.2.0
+lxml==5.3.0
+pypdf==5.1.0
+openpyxl==3.1.5
+azure-ai-documentintelligence==1.0.0
+
+# Microsoft Graph
+msal==1.31.1
+requests==2.32.3
+
+# Email (AWS SES)
+boto3==1.35.90
+
+# Optional tracing; the app and jobs run with tracing disabled.
+langsmith==0.2.7
+
+# Tests and linting (CI installs these separately)
+pytest==8.3.4
+ruff==0.8.4

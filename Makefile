@@ -1,7 +1,7 @@
-.PHONY: install test lint format fixtures demo score clean
+.PHONY: install test lint format clean run
 
 install:
-	uv sync --extra dev
+	uv sync --extra dev --extra app --extra azure
 
 test:
 	uv run pytest
@@ -13,16 +13,9 @@ lint:
 format:
 	uv run ruff format .
 
-fixtures:
-	uv run python scripts/build_fixtures.py
-
-demo:
-	uv run clause-audit review --contracts fixtures/tpa-01.docx fixtures/tpa-02.docx fixtures/tpa-03.docx \
-		--checksheet fixtures/checksheet-75.docx --out out
-
-score:
-	uv run clause-audit score --out out \
-		--expected fixtures/expected-findings.yaml --checksheet fixtures/checksheet-75.docx
+# Streamlit needs the app extra; the app itself refuses to start without .env.
+run:
+	uv run streamlit run app.py
 
 clean:
 	rm -rf out .pytest_cache .ruff_cache .cache
