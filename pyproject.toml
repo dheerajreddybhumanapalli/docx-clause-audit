@@ -61,3 +61,5 @@ ignore = [
 "jobs/tpa_comparison.py" = ["E501"]
 "jobs/tpa_format.py" = ["E501", "PLR0912", "PLR0915"]
 "notebooks/*" = ["E501", "E402"]
+# Streamlit page functions branch on widget state; splitting them hurts readability.
+"app.py" = ["PLR0912", "PLR0915"]
