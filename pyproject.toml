@@ -56,4 +56,7 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["PLR2004"]
+# Prompt templates contain long Japanese lines that cannot be wrapped.
+"jobs/checksheet_generation.py" = ["E501"]
+"jobs/tpa_comparison.py" = ["E501"]
 "notebooks/*" = ["E501", "E402"]
