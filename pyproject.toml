@@ -59,4 +59,5 @@ ignore = [
 # Prompt templates contain long Japanese lines that cannot be wrapped.
 "jobs/checksheet_generation.py" = ["E501"]
 "jobs/tpa_comparison.py" = ["E501"]
+"jobs/tpa_format.py" = ["E501", "PLR0912", "PLR0915"]
 "notebooks/*" = ["E501", "E402"]
